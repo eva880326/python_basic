@@ -8,9 +8,12 @@
 answer = 5
 
 while True: 
-    user_input = input("請輸入1~100的數字: ") 
+    try:
+        user_input = int(input("請輸入1~100的數字: ")) 
     # 也可這樣寫 user_input = int(input("請輸入1~100的數字: "))
-    user_input = int(user_input)
+    except ValueError: 
+        print("請輸入數字")
+        continue
 
     if user_input > 100 or user_input < 1:
         print("超出範圍請重新輸入")
